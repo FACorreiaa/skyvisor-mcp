@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+env:
+  GOPRIVATE: github.com/FACorreiaa/*
+
 permissions:
   contents: read
 
@@ -17,6 +20,8 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+      - name: Grant access to private Go modules
+        run: git config --global url."https://x-access-token:${{ secrets.INFRA_TOKEN }}@github.com/".insteadOf "https://github.com/"
       - run: go test -race ./...
       - run: go vet ./...
       - run: go build -o /tmp/skyvisor-mcp ./cmd/skyvisor-mcp
