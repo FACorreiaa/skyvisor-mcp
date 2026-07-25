@@ -68,3 +68,4 @@ PATs are long-lived, revocable, and validated by the API on every call; an
 OIDC access token also works for short sessions. Local development keeps the
 stdio transport: `MCP_TRANSPORT=stdio` (default) with
 `SKYVISOR_OIDC_ACCESS_TOKEN` set.
+# skyvisor-mcp
